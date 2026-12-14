@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Norah · Basement</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header>
+    <h1>Norah <span>· Basement</span></h1>
+    <div class="tools" role="toolbar" aria-label="Model navigation">
+      <div class="modes" aria-label="Drag mode">
+        <button type="button" id="orbit" aria-pressed="true" disabled>Orbit</button>
+        <button type="button" id="pan" aria-pressed="false" disabled>Pan</button>
+      </div>
+      <button type="button" id="focus" aria-pressed="false" disabled>Focus</button>
+      <button type="button" id="fit" disabled>Fit</button>
+    </div>
+  </header>
+  <main id="viewport" aria-label="3D basement model">
+    <p id="loading" role="status">Loading model…</p>
+    <button id="ceiling" type="button" aria-pressed="false" disabled>Show ceiling</button>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button id="in" type="button" aria-label="Zoom in" disabled>+</button>
+      <button id="out" type="button" aria-label="Zoom out" disabled>−</button>
+    </div>
+  </main>
+  <footer><p id="hint" aria-live="polite">Drag to orbit · Two fingers to pan · Pinch to zoom</p></footer>
+  <script type="module">
+    import("./viewer.js").catch(error => {
+      console.error(error);
+      document.body.dataset.status = "error";
+      document.querySelector("#loading").textContent = "Viewer could not start. Reload this page to try again.";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light;
+  --paper: #f3f3ec;
+  --white: #fdfdf9;
+  --ink: #192d28;
+  --muted: #4b6059;
+  --line: #d9e1d9;
+  --green: #285a46;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--paper);
+  color: var(--ink);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+h1 { margin: 0; font-size: 1rem; letter-spacing: -.025em; }
+h1 span { font-weight: 500; color: var(--muted); }
+.tools, .modes { display: flex; gap: 8px; }
+.modes { gap: 0; padding: 2px; border-radius: 10px; background: #e7ece6; }
+button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.modes button { min-height: 40px; border-color: transparent; background: transparent; }
+button[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible { outline: 3px solid #3d7860; outline-offset: 2px; }
+main { position: relative; min-width: 0; overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#loading {
+  position: absolute;
+  z-index: 1;
+  inset: 40% 16px auto;
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+#ceiling {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: max(12px, env(safe-area-inset-left));
+  font-size: .85rem;
+}
+.zoom {
+  position: absolute;
+  z-index: 1;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+}
+.zoom button { font-size: 1.3rem; box-shadow: 0 1px 4px #203c3024; }
+footer {
+  padding: 0 max(14px, env(safe-area-inset-right)) max(9px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  text-align: center;
+  background: var(--paper);
+}
+footer p { margin: 0; font-size: .81rem; color: var(--muted); }
+@media (max-width: 490px) {
+  header { align-items: flex-start; flex-direction: column; }
+  .tools { width: 100%; }
+  .modes { flex: 1; }
+  .modes button { flex: 1; }
+}
